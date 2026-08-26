@@ -21,9 +21,16 @@ CREATE TABLE IF NOT EXISTS species (
   order_name TEXT,
   family_name TEXT,
   genus_name TEXT,
+  wikipedia_summary TEXT,
+  wikipedia_url TEXT,
+  image_url TEXT,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+ALTER TABLE species ADD COLUMN IF NOT EXISTS wikipedia_summary TEXT;
+ALTER TABLE species ADD COLUMN IF NOT EXISTS wikipedia_url TEXT;
+ALTER TABLE species ADD COLUMN IF NOT EXISTS image_url TEXT;
 
 CREATE TABLE IF NOT EXISTS observations (
   observation_id BIGINT PRIMARY KEY,
@@ -56,3 +63,4 @@ CREATE TABLE IF NOT EXISTS predator_prey_aggregates (
 CREATE INDEX IF NOT EXISTS idx_observations_role ON observations (role);
 CREATE INDEX IF NOT EXISTS idx_observations_taxon ON observations (taxon_id);
 CREATE INDEX IF NOT EXISTS idx_predator_prey_counts ON predator_prey_aggregates (interaction_count DESC);
+
