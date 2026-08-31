@@ -63,4 +63,3 @@ CREATE TABLE IF NOT EXISTS predator_prey_aggregates (
 CREATE INDEX IF NOT EXISTS idx_observations_role ON observations (role);
 CREATE INDEX IF NOT EXISTS idx_observations_taxon ON observations (taxon_id);
 CREATE INDEX IF NOT EXISTS idx_predator_prey_counts ON predator_prey_aggregates (interaction_count DESC);
-
